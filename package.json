@@ -1,0 +1,37 @@
+{
+  "name": "cinder-notes",
+  "productName": "Cinder Notes",
+  "version": "1.0.0",
+  "description": "A black notes app where lava burns your trash",
+  "author": "Cinder Notes",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64 --publish never"
+  },
+  "build": {
+    "appId": "app.cindernotes.desktop",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "artifactName": "Cinder-Notes-Setup.${ext}",
+      "oneClick": true,
+      "createDesktopShortcut": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
